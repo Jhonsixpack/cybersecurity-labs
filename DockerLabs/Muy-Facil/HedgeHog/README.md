@@ -9,7 +9,7 @@
 
 - Plataforma: DockerLabs
 
-![Información general]()
+![Información general](Evidencias/Inicio.png)
 
 - Dificultad: Muy fácil
 - Sistema operativo: Linux
