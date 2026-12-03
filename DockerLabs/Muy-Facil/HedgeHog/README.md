@@ -58,7 +58,8 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 7.41 seconds
 ```
-# 2. Enumeración
+## 2. Enumeración
+
 ### 2.1 Escaneo de puertos y servicios con Nmap
 
 Se realizó un escaneo de todos los puertos TCP para identificar aquellos que se encontraban abiertos, así como los servicios y versiones que estaban ejecutándose.
@@ -66,15 +67,24 @@ Se realizó un escaneo de todos los puertos TCP para identificar aquellos que se
 **Comando utilizado:**
 
 ```bash
-nmap -p- --open -sV -sC -n 172.17.0.2
+nmap -p- --open -sV -sC 172.17.0.2
 ```
 
 **Resultados obtenidos:**
 
 ```text
 PORT   STATE SERVICE VERSION
-22/tcp open  ssh     OpenSSH 8.9p1 Ubuntu 3ubuntu0.16
-80/tcp open  http    Apache httpd 2.4.52 (Ubuntu)
+22/tcp open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.5 (Ubuntu Linux; protocol 2.0)
+80/tcp open  http    Apache httpd 2.4.58 ((Ubuntu))
+|_http-server-header: Apache/2.4.58 (Ubuntu)
+|_http-title: Site doesn't have a title (text/html).
 ```
+
+**Análisis de resultados:**
+
+Se identificaron dos puertos abiertos:
+
+* **Puerto 22 (SSH):** ejecuta OpenSSH 9.6p1 sobre Ubuntu. Permite conexiones remotas mediante SSH.
+* **Puerto 80 (HTTP):** ejecuta Apache 2.4.58 sobre Ubuntu. Aloja un servicio web sin título configurado.
 
 **Análisis de resultados:**
