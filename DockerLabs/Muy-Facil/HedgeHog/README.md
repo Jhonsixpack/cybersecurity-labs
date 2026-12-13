@@ -203,4 +203,3 @@ Hydra ([https://github.com/vanhauser-thc/thc-hydra](https://github.com/vanhauser
 | :--- | :---: | :---: | :---: |
 | **SSH** | `22/tcp` | `tails` | `3117548331` |
 
-> **Nota:** Si ya incluiste la explicación detallada de `tac` y `sed` en el punto **2.4**, puedes mantenerla allí y dejar esta sección enfocada directamente en la ejecución del ataque y la obtención de la contraseña.
