@@ -13,8 +13,8 @@
 
 - Dificultad: Muy fácil
 - Sistema operativo: Linux
-- Fecha: 03/12/2026
-- Estado: En progreso
+- Fecha: 13/12/2026
+- Estado: Completado
 
 ## Verificación de conectividad
 
