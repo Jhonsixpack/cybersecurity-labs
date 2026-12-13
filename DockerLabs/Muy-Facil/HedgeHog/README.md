@@ -106,8 +106,44 @@ curl -s [http://172.17.0.2:80](http://172.17.0.2:80)
 ```text
 tails
 ```
-
 **Análisis de resultados:**
 
 - **Puerto 80 (HTTP):** responde con estado `200 OK` ejecutando Apache 2.4.58 sobre Ubuntu sin frameworks adicionales expuestos.
 - **Respuesta del servidor (`/`):** devuelve únicamente la cadena `tails`, lo cual apunta a un posible nombre de usuario válido para enumerar o realizar fuerza bruta sobre el servicio SSH.
+
+### 2.3 Validación manual de usuario en SSH
+
+A partir del posible nombre de usuario identificado en la enumeración web (`tails`), se verifica si el servicio SSH acepta intentos de autenticación para dicha cuenta mediante pruebas manuales con credenciales comunes (`admin`, `root`):
+
+```bash
+┌──(kali㉿kali)-[~/Documentos/DOCKER-LABS/hedgehog]
+└─$ ssh tails@172.17.0.2
+tails@172.17.0.2's password: 
+Permission denied, please try again.
+tails@172.17.0.2's password: 
+Permission denied, please try again.
+```
+
+### 2.3 Validación manual de usuario en SSH
+
+A partir del posible nombre de usuario identificado en la enumeración web (`tails`), se verifica si el servicio SSH acepta intentos de autenticación para dicha cuenta mediante pruebas manuales con credenciales comunes (`admin`, `root`):
+
+```bash
+┌──(kali㉿kali)-[~/Documentos/DOCKER-LABS/hedgehog]
+└─$ ssh tails@172.17.0.2
+tails@172.17.0.2's password: 
+Permission denied, please try again.
+tails@172.17.0.2's password: 
+Permission denied, please try again.
+```
+
+#### Resumen de la prueba
+
+| Parámetro | Detalle |
+| :--- | :--- |
+| **Servicio objetivo** | SSH (`22/tcp`) |
+| **Usuario probado** | `tails` |
+| **Credenciales probadas** | `admin`, `root` |
+| **Estado del servicio** | Autenticación por contraseña habilitada (`Permission denied`) |
+
+> **Conclusión:** El servicio SSH solicita contraseña para el usuario `tails` sin rechazar la conexión, lo que confirma un vector viable para ejecutar un ataque de fuerza bruta automatizado con diccionario.
