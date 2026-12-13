@@ -58,6 +58,9 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 7.41 seconds
 ```
+
+![Información general](Evidencias/escaneo.png)
+
 ## 2. Enumeración
 
 ### 2.1 Escaneo de puertos y servicios con Nmap
@@ -106,6 +109,9 @@ curl -s [http://172.17.0.2:80](http://172.17.0.2:80)
 ```text
 tails
 ```
+
+![Información general](Evidencias/tecnologias.png)
+
 **Análisis de resultados:**
 
 - **Puerto 80 (HTTP):** responde con estado `200 OK` ejecutando Apache 2.4.58 sobre Ubuntu sin frameworks adicionales expuestos.
@@ -124,18 +130,7 @@ tails@172.17.0.2's password:
 Permission denied, please try again.
 ```
 
-### 2.3 Validación manual de usuario en SSH
-
-A partir del posible nombre de usuario identificado en la enumeración web (`tails`), se verifica si el servicio SSH acepta intentos de autenticación para dicha cuenta mediante pruebas manuales con credenciales comunes (`admin`, `root`):
-
-```bash
-┌──(kali㉿kali)-[~/Documentos/DOCKER-LABS/hedgehog]
-└─$ ssh tails@172.17.0.2
-tails@172.17.0.2's password: 
-Permission denied, please try again.
-tails@172.17.0.2's password: 
-Permission denied, please try again.
-```
+![Información general](Evidencias/prueba.png)
 
 #### Resumen de la prueba
 
@@ -172,6 +167,8 @@ Hydra ([https://github.com/vanhauser-thc/thc-hydra](https://github.com/vanhauser
 
 ---
 
+![Información general](Evidencias/hydra_prueba.png)
+
 ### 3.2 Optimización del diccionario y obtención de credenciales
 
 Para reducir el tiempo de búsqueda, se invirtió el orden de `rockyou.txt` con `tac` y se limpiaron los espacios en blanco iniciales mediante `sed`, guardando el resultado en `rockyou_invertido.txt`. Posteriormente, se relanzó el ataque con `hydra`, logrando encontrar la contraseña válida en apenas **32 segundos**:
@@ -196,6 +193,8 @@ Hydra ([https://github.com/vanhauser-thc/thc-hydra](https://github.com/vanhauser
 [ERROR] 0 target did not complete
 Hydra ([https://github.com/vanhauser-thc/thc-hydra](https://github.com/vanhauser-thc/thc-hydra)) finished at 2026-12-13 13:16:02
 ```
+
+![Información general](Evidencias/hydra_detecta.png)
 
 #### Credenciales obtenidas
 
@@ -222,6 +221,8 @@ tails@be8b05d3a9ca:~$ pwd
 
 ---
 
+![Información general](Evidencias/ver_ssh.png)
+
 ## 🚀 4. Escalada de Privilegios
 
 ### 4.1 Enumeración interna y movimiento lateral (`tails` → `sonic`)
@@ -242,6 +243,8 @@ User tails may run the following commands on be8b05d3a9ca:
     (sonic) NOPASSWD: ALL
 ```
 
+![Información general](Evidencias/ver_usuarios.png)
+
 Se observa que el usuario `tails` tiene permisos para ejecutar cualquier comando como el usuario `sonic` sin necesidad de contraseña (`NOPASSWD: ALL`). Se aprovecha este permiso para obtener una shell interactiva como `sonic`:
 
 ```bash
@@ -251,6 +254,8 @@ sonic
 ```
 
 ---
+
+![Información general](Evidencias/cambio_sonic.png)
 
 ### 4.2 Escalada a administrador (`sonic` → `root`)
 
@@ -271,6 +276,9 @@ root
 ```
 
 ---
+
+![Información general](Evidencias/sudo_root.png)
+
 
 ## 🏁 Resumen de la Cadena de Compromiso
 
