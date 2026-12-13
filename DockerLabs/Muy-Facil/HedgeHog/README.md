@@ -86,5 +86,28 @@ Se identificaron dos puertos abiertos:
 
 * **Puerto 22 (SSH):** ejecuta OpenSSH 9.6p1 sobre Ubuntu. Permite conexiones remotas mediante SSH.
 * **Puerto 80 (HTTP):** ejecuta Apache 2.4.58 sobre Ubuntu. Aloja un servicio web sin título configurado.
+### 2.2 Enumeración Web (Puerto 80)
+
+Se identificaron las tecnologías del servidor web mediante `whatweb` y se inspeccionó el contenido de la página principal utilizando `curl`.
+
+**Comandos utilizados:**
+
+```bash
+whatweb 172.17.0.2:80
+curl -s [http://172.17.0.2:80](http://172.17.0.2:80)
+```
+
+**Resultados obtenidos:**
+
+```text
+[http://172.17.0.2:80](http://172.17.0.2:80) [200 OK] Apache[2.4.58], Country[RESERVED][ZZ], HTTPServer[Ubuntu Linux][Apache/2.4.58 (Ubuntu)], IP[172.17.0.2]
+```
+
+```text
+tails
+```
 
 **Análisis de resultados:**
+
+- **Puerto 80 (HTTP):** responde con estado `200 OK` ejecutando Apache 2.4.58 sobre Ubuntu sin frameworks adicionales expuestos.
+- **Respuesta del servidor (`/`):** devuelve únicamente la cadena `tails`, lo cual apunta a un posible nombre de usuario válido para enumerar o realizar fuerza bruta sobre el servicio SSH.
