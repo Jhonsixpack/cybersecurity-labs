@@ -203,6 +203,7 @@ Hydra ([https://github.com/vanhauser-thc/thc-hydra](https://github.com/vanhauser
 | :--- | :---: | :---: | :---: |
 | **SSH** | `22/tcp` | `tails` | `3117548331` |
 
+
 ### 3.3 Acceso inicial vía SSH
 
 Con las credenciales obtenidas (`tails:3117548331`), se establece una sesión remota por SSH hacia la máquina objetivo:
