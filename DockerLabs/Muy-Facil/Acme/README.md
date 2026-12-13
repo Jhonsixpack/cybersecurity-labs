@@ -283,3 +283,11 @@ Una vez obtenidos los privilegios de root, comprobé nuevamente el contenido del
 * La búsqueda de archivos SUID permitió identificar el ejecutable Bash con permisos especiales.
 
 * Finalmente, se aprovechó esta configuración para obtener una shell como root, completando la escalada de privilegios.
+
+
+## 7. CERTIFICADO
+
+
+![Escala de privilegios](evidencias/diploma-dockerlabs-Acme.webp)
+
+
